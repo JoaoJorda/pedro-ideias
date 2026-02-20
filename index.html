@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Ideias - Manus AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Organizador de Ideias</h1>
+        <p>Arraste e solte para organizar sua visão de futuro.</p>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Procurar ideias...">
+            <button id="addIdeaBtn" class="btn btn-primary">+ Nova Ideia</button>
+            <button id="clearAll" class="btn btn-danger">Resetar Tudo</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="kanban-board">
+            <section class="column bank-column" data-status="bank">
+                <h2>Banco de Ideias <span id="count-bank" class="counter">0</span></h2>
+                <div id="bank-list" class="ideas-list"></div>
+            </section>
+
+            <section class="column good-column" data-status="good">
+                <h2>Ideias Boas <span id="count-good" class="counter">0</span></h2>
+                <div id="good-list" class="ideas-list"></div>
+            </section>
+
+            <section class="column evaluate-column" data-status="evaluate">
+                <h2>Para Avaliar <span id="count-evaluate" class="counter">0</span></h2>
+                <div id="evaluate-list" class="ideas-list"></div>
+            </section>
+
+            <section class="column bad-column" data-status="bad">
+                <h2>Ideias Ruins <span id="count-bad" class="counter">0</span></h2>
+                <div id="bad-list" class="ideas-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal Adicionar/Editar -->
+    <div id="ideaModal" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modalTitle">Adicionar Nova Ideia</h3>
+            <form id="ideaForm">
+                <input type="hidden" id="ideaId">
+                <div class="form-group">
+                    <label for="ideaTitleInput">Título</label>
+                    <input type="text" id="ideaTitleInput" required placeholder="Ex: App de Delivery">
+                </div>
+                <div class="form-group">
+                    <label for="ideaDescInput">Descrição</label>
+                    <textarea id="ideaDescInput" placeholder="Detalhes sobre a ideia..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="closeModalBtn" class="btn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast (Optional but good UX) -->
+    <div id="toast"
+        style="display:none; position:fixed; bottom:20px; right:20px; background:#333; color:white; padding:10px 20px; border-radius:5px;">
+        Ação realizada com sucesso!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
